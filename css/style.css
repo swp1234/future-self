@@ -34,14 +34,15 @@ body {
 
 /* ---- Accessibility ---- */
 .skip-link {
-    position: absolute; top: -60px; left: 8px;
-    background: var(--primary); color: #fff;
+    position: absolute; top: -999px; left: 8px;
+    background: #1d4ed8; color: #ffffff;
     padding: 8px 16px; border-radius: 0 0 8px 8px;
-    z-index: 9999; text-decoration: none; font-weight: 600;
+    z-index: 9999; text-decoration: none; font-weight: 700;
     min-height: 44px; display: inline-flex; align-items: center;
 }
 .skip-link:focus { top: 0; }
-button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+:lang(ko) h1, :lang(ko) h2, :lang(ko) h3, :lang(ko) p { word-break: keep-all; overflow-wrap: break-word; }
 
 /* ---- Loader ---- */
 .app-loader {
