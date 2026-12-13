@@ -1,5 +1,25 @@
 // Day in Your Future Life - Story Cards
 
+const STORY_CARD_FONT = '"Outfit", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+const STORY_CARD_I18N = {
+    en: { rendering: '\u23F3 Rendering...', shared: '\u2713 Shared!', saved: '\u2713 Saved to Photos!', shareTitle: 'My 2035 Future Self', shareText: 'Discover your 2035 archetype on DopaBrain: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  2035 ARCHETYPE', header: 'MY FUTURE SELF JOURNEY', footerCta: 'Discover your future persona at' },
+    ko: { rendering: '\u23F3 생성 중...', shared: '\u2713 공유 완료!', saved: '\u2713 이미지 저장 완료!', shareTitle: '나의 2035 미래 유형', shareText: 'DopaBrain에서 8장면 선택으로 미래 유형을 탐색해 보세요: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  2035 아키타입', header: '나의 미래 여정 리포트', footerCta: '나의 미래 유형 알아보기' },
+    zh: { rendering: '\u23F3 生成中...', shared: '\u2713 已分享!', saved: '\u2713 已保存图片!', shareTitle: '我的 2035 未来原型', shareText: '来 DopaBrain 探索你的 2035 年选择原型：https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  2035 未来原型', header: '我的未来自我旅程', footerCta: '探索你的未来方向' },
+    ja: { rendering: '\u23F3 作成中...', shared: '\u2713 共有しました!', saved: '\u2713 画像を保存しました!', shareTitle: '私の2035年フューチャータイプ', shareText: 'DopaBrainで未来の行動スタイルをチェック: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  2035 アーキタイプ', header: '私の未来ストーリー', footerCta: 'あなたの未来タイプを見る' },
+    es: { rendering: '\u23F3 Generando...', shared: '\u2713 ¡Compartido!', saved: '\u2713 ¡Guardado en fotos!', shareTitle: 'Mi yo del futuro 2035', shareText: 'Explora tu arquetipo 2035 en DopaBrain: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  ARQUETIPO 2035', header: 'MI CAMINO AL FUTURO', footerCta: 'Descubre tu perfil futuro en' },
+    pt: { rendering: '\u23F3 Gerando...', shared: '\u2713 Compartilhado!', saved: '\u2713 Salvo nas fotos!', shareTitle: 'Meu eu do futuro 2035', shareText: 'Explore seu arquétipo 2035 no DopaBrain: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  ARQUÉTIPO 2035', header: 'MINHA JORNADA FUTURA', footerCta: 'Explore seu caminho futuro em' },
+    de: { rendering: '\u23F3 Wird erstellt...', shared: '\u2713 Geteilt!', saved: '\u2713 Gespeichert!', shareTitle: 'Mein Zukunfts-Ich 2035', shareText: 'Entdecke deinen 2035-Archetyp auf DopaBrain: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  ARCHETYP 2035', header: 'MEINE ZUKUNFTSREISE', footerCta: 'Entdecke deinen Pfad unter' },
+    fr: { rendering: '\u23F3 Création...', shared: '\u2713 Partagé !', saved: '\u2713 Enregistré !', shareTitle: 'Mon moi du futur 2035', shareText: 'Explorez votre archétype 2035 sur DopaBrain : https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  ARCHÉTYPE 2035', header: 'MON PARCOURS FUTUR', footerCta: 'Découvrez votre profil futur sur' },
+    ru: { rendering: '\u23F3 Создание...', shared: '\u2713 Поделились!', saved: '\u2713 Сохранено!', shareTitle: 'Мой образ будущего 2035', shareText: 'Узнайте свой сценарий будущего на DopaBrain: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  АРХЕТИП 2035', header: 'МОЙ ПУТЬ В БУДУЩЕЕ', footerCta: 'Откройте свой образ на' },
+    hi: { rendering: '\u23F3 बन रहा है...', shared: '\u2713 शेयर किया गया!', saved: '\u2713 फ़ोटो में सेव!', shareTitle: 'मेरा 2035 फ़्यूचर सेल्फ़', shareText: 'DopaBrain पर अपना 2035 आर्केटाइप देखें: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  2035 आर्केटाइप', header: 'मेरा भविष्य पथ', footerCta: 'अपना फ़्यूचर सेल्फ़ यहाँ देखें' },
+    id: { rendering: '\u23F3 Membuat...', shared: '\u2713 Dibagikan!', saved: '\u2713 Tersimpan!', shareTitle: 'Diri Masa Depanku 2035', shareText: 'Jelajahi arketipe 2035 Anda di DopaBrain: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  ARKETIPE 2035', header: 'PERJALANAN MASA DEPANKU', footerCta: 'Temukan arketipe Anda di' },
+    tr: { rendering: '\u23F3 Hazırlanıyor...', shared: '\u2713 Paylaşıldı!', saved: '\u2713 Kaydedildi!', shareTitle: '2035 Gelecekteki Ben', shareText: 'DopaBrain üzerinde 2035 arketipini keşfet: https://dopabrain.com/future-self/', kicker: 'DOPABRAIN  \u2022  2035 ARKETİPİ', header: 'GELECEK YOLCULUĞUM', footerCta: 'Gelecek profilini keşfet:' }
+};
+function getStoryCopy() {
+    const lang = ((typeof i18n !== 'undefined' && i18n.getCurrentLanguage && i18n.getCurrentLanguage()) || document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    return STORY_CARD_I18N[lang] || STORY_CARD_I18N.en;
+}
+
 const ENTRY_QUERY = new URLSearchParams(window.location.search);
 const rawEntrySource = ENTRY_QUERY.get('source') || '';
 const ENTRY_SOURCE = /^[a-z0-9_-]{1,48}$/.test(rawEntrySource) ? rawEntrySource : 'direct';
@@ -299,6 +319,7 @@ function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
 }
 
 function generateStoryCardCanvas() {
+    const sc = getStoryCopy();
     let maxScore = 0;
     let winner = 'freelancer';
     for (const [type, score] of Object.entries(typeScores)) {
@@ -341,12 +362,12 @@ function generateStoryCardCanvas() {
 
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-    ctx.font = '600 28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    ctx.fillText('DOPABRAIN  \u2022  2035 ARCHETYPE', 540, 160);
+    ctx.font = '600 28px ' + STORY_CARD_FONT;
+    ctx.fillText(sc.kicker, 540, 160);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    ctx.fillText('MY FUTURE SELF JOURNEY', 540, 230);
+    ctx.font = '800 44px ' + STORY_CARD_FONT;
+    ctx.fillText(sc.header, 540, 230);
 
     ctx.save();
     ctx.beginPath();
@@ -357,13 +378,13 @@ function generateStoryCardCanvas() {
     ctx.strokeStyle = themeColor;
     ctx.stroke();
 
-    ctx.font = '130px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.font = '130px ' + STORY_CARD_FONT;
     ctx.textBaseline = 'middle';
     ctx.fillText(emoji, 540, 505);
     ctx.restore();
 
     ctx.fillStyle = themeColor;
-    ctx.font = '800 64px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.font = '800 60px ' + STORY_CARD_FONT;
     ctx.fillText(typeName, 540, 740);
 
     const startY = 840;
@@ -378,7 +399,7 @@ function generateStoryCardCanvas() {
         ctx.stroke();
 
         ctx.fillStyle = '#f8fafc';
-        ctx.font = '600 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.font = '600 32px ' + STORY_CARD_FONT;
         ctx.fillText('\u2728 ' + t, 540, y + 46);
         ctx.restore();
     });
@@ -393,17 +414,17 @@ function generateStoryCardCanvas() {
         ctx.stroke();
 
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.font = 'italic 500 32px -apple-system, BlinkMacSystemFont, serif';
+        ctx.font = 'italic 500 32px ' + STORY_CARD_FONT;
         wrapCanvasText(ctx, '\u201C' + quote + '\u201D', 540, 1270, 740, 48);
         ctx.restore();
     }
 
     ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-    ctx.font = '500 28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    ctx.fillText('Discover your future persona at', 540, 1680);
+    ctx.font = '500 28px ' + STORY_CARD_FONT;
+    ctx.fillText(sc.footerCta, 540, 1680);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 38px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.font = '700 38px ' + STORY_CARD_FONT;
     ctx.fillText('dopabrain.com/future-self', 540, 1740);
 
     return canvas;
@@ -411,9 +432,10 @@ function generateStoryCardCanvas() {
 
 // Story Card Share
 document.getElementById('btn-story-card')?.addEventListener('click', () => {
+    const sc = getStoryCopy();
     const btn = document.getElementById('btn-story-card');
     const orig = btn.textContent;
-    btn.textContent = '\u23F3 Rendering...';
+    btn.textContent = sc.rendering;
     btn.disabled = true;
 
     try {
@@ -428,11 +450,11 @@ document.getElementById('btn-story-card')?.addEventListener('click', () => {
                 try {
                     await navigator.share({
                         files: [file],
-                        title: 'My 2035 Future Self',
-                        text: 'Discover your 2035 archetype on DopaBrain: https://dopabrain.com/future-self/'
+                        title: sc.shareTitle,
+                        text: sc.shareText
                     });
                     if (typeof gtag === 'function') gtag('event', 'share', { method: 'story_card_native', app_name: 'future-self' });
-                    btn.textContent = '\u2713 Shared!';
+                    btn.textContent = sc.shared;
                     setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2500);
                     return;
                 } catch (shareErr) {
@@ -454,7 +476,7 @@ document.getElementById('btn-story-card')?.addEventListener('click', () => {
             setTimeout(() => URL.revokeObjectURL(url), 10000);
 
             if (typeof gtag === 'function') gtag('event', 'share', { method: 'story_card_download', app_name: 'future-self' });
-            btn.textContent = '\u2713 Saved to Photos!';
+            btn.textContent = sc.saved;
             setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 2500);
         }, 'image/png');
     } catch (err) {

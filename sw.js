@@ -1,4 +1,4 @@
-const CACHE_NAME = 'future-self-v5-bridge220';
+const CACHE_NAME = 'future-self-v6-story225';
 const urlsToCache = [
     '/future-self/',
     '/future-self/index.html',
