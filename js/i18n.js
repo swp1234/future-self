@@ -133,8 +133,6 @@ class I18n {
         const targetHref = link ? link.href : '';
         if (!targetHref) return;
 
-        const canonical = document.querySelector('link[rel="canonical"]');
-        if (canonical) canonical.href = targetHref;
 
         const ogUrl = document.querySelector('meta[property="og:url"]');
         if (ogUrl) ogUrl.content = targetHref;
