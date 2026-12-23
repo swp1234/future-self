@@ -1,4 +1,4 @@
-const CACHE_NAME = 'future-self-v11-persona-theme';
+const CACHE_NAME = 'future-self-v12-persona-theme';
 const urlsToCache = [
     '/future-self/',
     '/future-self/index.html',
